@@ -15,13 +15,6 @@ export function usePageMotion(rootRef: RefObject<HTMLElement | null>) {
     const media = gsap.matchMedia(root);
 
     media.add("(prefers-reduced-motion: no-preference)", () => {
-      const heroLines = root.querySelectorAll("[data-hero-line]");
-      if (heroLines.length) {
-        gsap.from(heroLines, {
-          yPercent: 110, duration: 0.72, stagger: 0.09, ease: "power3.out", clearProps: "transform",
-        });
-      }
-
       root.querySelectorAll<HTMLElement>("[data-reveal]").forEach((element) => {
         gsap.from(element, {
           y: 22,

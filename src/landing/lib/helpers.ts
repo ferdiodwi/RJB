@@ -136,21 +136,9 @@ export function glyphFlagsFromBlock(block?: LandingBlock) {
   return glyphFlagsFromKey(block?.icon);
 }
 
-export function readNavbarMeta(block: LandingBlock) {
-  const ex = block.extra;
-  const phone = strVal(ex, "whatsapp_number");
-  const topic = strVal(ex, "cta_prefill", "Konsultasi Servis & Modifikasi");
-  return {
-    contactLabel: strVal(ex, "cta_label", "Kontak"),
-    whatsappHref: buildServiceWhatsAppUrl(phone, topic),
-  };
-}
-
 export function readHeroMeta(block: LandingBlock) {
-  const ex = block.extra;
   return {
-    sectionId: strVal(ex, "section_id", "top"),
-    imageAlt: strVal(ex, "image_alt", "Garasi RJB Motorcycle Performance Workshop"),
+    sectionId: strVal(block.extra, "section_id", "top"),
   };
 }
 

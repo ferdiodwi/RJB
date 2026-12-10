@@ -1,0 +1,86 @@
+.rjb-about {
+  --about-copy: #b9b4ad;
+  --about-accent: #ff814d;
+  --about-line: #ffffff22;
+  padding-block: clamp(38px, 5vw, 76px) clamp(50px, 7vw, 104px);
+  background: linear-gradient(180deg, var(--footer-bg), #141312 53%, var(--footer-bg));
+  color: #f5f3ef;
+  font-family: var(--font-forge), Arial, sans-serif;
+}
+
+.rjb-about-grid { display: grid; gap: 24px; }
+
+.rjb-about .rjb-about-intro h2 {
+  font-family: inherit;
+  font-size: clamp(36px, 5.3vw, 76px);
+  font-weight: 760;
+  letter-spacing: -.05em;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+.rjb-about-summary {
+  display: grid;
+  gap: 18px 28px;
+  margin-top: clamp(18px, 2.6vw, 38px);
+}
+
+.rjb-about-summary p,
+.rjb-about-location dd {
+  color: var(--about-copy);
+  font-size: clamp(15px, 1.25vw, 18px);
+  line-height: 1.55;
+}
+
+.rjb-about-summary p { max-width: 50ch; text-wrap: pretty; }
+
+.rjb-about-location {
+  align-self: start;
+  padding-inline-start: 14px;
+  border-inline-start: 1px solid var(--about-line);
+}
+.rjb-about-location dt {
+  margin-bottom: 4px;
+  color: var(--about-accent);
+  font-family: var(--font-forge-mono), monospace;
+  font-size: 10px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.rjb-about-location dd { margin: 0; }
+
+.rjb-about-image {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--about-line);
+  border-radius: clamp(12px, 1.3vw, 20px);
+  background: #24211e;
+}
+
+.rjb-about-image img { object-fit: cover; }
+.rjb-about-image-detail { aspect-ratio: 4 / 3; }
+.rjb-about-image-detail img { object-position: 48% center; }
+.rjb-about-image-workshop { aspect-ratio: 3 / 2; }
+
+@media (min-width: 540px) {
+  .rjb-about-grid { grid-template-columns: minmax(0, .76fr) minmax(0, 1.24fr); }
+  .rjb-about-intro { grid-column: 1 / -1; }
+  .rjb-about-image-detail { aspect-ratio: 1; }
+  .rjb-about-image-workshop { height: 100%; }
+}
+
+@media (min-width: 800px) {
+  .rjb-about-grid {
+    grid-template-columns: minmax(0, .72fr) minmax(0, 1.46fr);
+    align-items: start;
+    gap: clamp(24px, 4vw, 60px) clamp(40px, 7vw, 120px);
+  }
+  .rjb-about-intro { grid-column: 2; grid-row: 1; }
+  .rjb-about-image-detail { grid-column: 1; grid-row: 1 / 3; }
+  .rjb-about-image-workshop { grid-column: 2; grid-row: 2; height: auto; }
+}
+
+@media (min-width: 1050px) {
+  .rjb-about-summary { grid-template-columns: minmax(0, 1fr) minmax(130px, .33fr); }
+}
