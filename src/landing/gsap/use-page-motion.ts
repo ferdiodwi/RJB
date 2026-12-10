@@ -3,72 +3,61 @@
 import { useEffect, type RefObject } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import Lenis from "lenis";
+import "lenis/dist/lenis.css";
 
-let registered = false;
-
-function ensureRegistered() {
-  if (registered || typeof window === "undefined") return;
-  gsap.registerPlugin(ScrollTrigger);
-  registered = true;
-}
-
-function reducedMotionActive(): boolean {
-  return (
-    typeof window !== "undefined" &&
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  );
-}
-
-/** Root GSAP motion hook matching CMS-SITE template-engine (prefers-reduced-motion, revert, ScrollTrigger.refresh). */
 export function usePageMotion(rootRef: RefObject<HTMLElement | null>) {
   useEffect(() => {
     const root = rootRef.current;
     if (!root) return;
 
-    ensureRegistered();
-    if (reducedMotionActive()) return;
+    gsap.registerPlugin(ScrollTrigger);
+    const media = gsap.matchMedia(root);
 
-    const ctx = gsap.context(() => {
-      const heroEnters = root.querySelectorAll<HTMLElement>("[data-hero-enter]");
-      if (heroEnters.length > 0) {
-        gsap.from(heroEnters, {
-          opacity: 0,
-          y: 16,
-          duration: 0.55,
-          stagger: 0.08,
-          ease: "power3.out",
-          clearProps: "transform",
+    media.add("(prefers-reduced-motion: no-preference)", () => {
+      const heroLines = root.querySelectorAll("[data-hero-line]");
+      if (heroLines.length) {
+        gsap.from(heroLines, {
+          yPercent: 110, duration: 0.72, stagger: 0.09, ease: "power3.out", clearProps: "transform",
         });
       }
 
-      const reveals = root.querySelectorAll<HTMLElement>("[data-reveal]");
-      reveals.forEach((el) => {
-        const dir = el.dataset.reveal;
-        const delay = Number(el.dataset.revealDelay || "0");
-        const x = dir === "left" ? -24 : dir === "right" ? 24 : 0;
-        const y = x === 0 ? 18 : 0;
-
-        gsap.from(el, {
-          opacity: 0,
-          x,
-          y,
-          duration: 0.55,
-          delay,
-          ease: "power3.out",
-          clearProps: "transform",
-          scrollTrigger: {
-            trigger: el,
-            start: "top 88%",
-            once: true,
-          },
+      root.querySelectorAll<HTMLElement>("[data-reveal]").forEach((element) => {
+        gsap.from(element, {
+          y: 22,
+          opacity: 0.5,
+          duration: 0.6,
+          ease: "power2.out",
+          clearProps: "transform,opacity",
+          scrollTrigger: { trigger: element, start: "top 92%", once: true },
         });
       });
-    }, root);
 
-    ScrollTrigger.refresh();
+      root.querySelectorAll<HTMLElement>("[data-reveal-group]").forEach((group) => {
+        gsap.from(group.children, {
+          y: 24,
+          opacity: 0.45,
+          duration: 0.55,
+          stagger: 0.09,
+          ease: "power2.out",
+          clearProps: "transform,opacity",
+          scrollTrigger: { trigger: group, start: "top 91%", once: true },
+        });
+      });
+    });
 
-    return () => {
-      ctx.revert();
-    };
+    media.add("(prefers-reduced-motion: no-preference) and (min-width: 801px) and (pointer: fine)", () => {
+      const lenis = new Lenis({ lerp: 0.12, anchors: true, stopInertiaOnNavigate: true });
+      const update = (seconds: number) => lenis.raf(seconds * 1000);
+      lenis.on("scroll", ScrollTrigger.update);
+      gsap.ticker.add(update);
+
+      return () => {
+        gsap.ticker.remove(update);
+        lenis.destroy();
+      };
+    });
+
+    return () => media.revert();
   }, [rootRef]);
 }

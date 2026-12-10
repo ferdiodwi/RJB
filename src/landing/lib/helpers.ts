@@ -1,7 +1,6 @@
 import type { SVGProps } from "react";
-import { tr, type Locale } from "./i18n";
-
-export type { Locale };
+import { site } from "../content/site";
+export type { Locale } from "./i18n";
 
 export type LandingItem = {
   id?: string;
@@ -45,6 +44,7 @@ export type LandingPage = {
 export type LandingPayload = {
   name?: string;
   slug?: string;
+  whatsapp_number?: string;
   description?: string;
   preview_image_url?: string | null;
   category?: string;
@@ -88,21 +88,10 @@ export function sanitizePhone(phone: string): string {
 }
 
 export function buildServiceWhatsAppUrl(phone: string, topic: string): string {
-  const number = sanitizePhone(phone || process.env.NEXT_PUBLIC_WORKSHOP_WHATSAPP || "");
+  const number = sanitizePhone(phone || process.env.NEXT_PUBLIC_WORKSHOP_WHATSAPP || site.whatsapp_number);
   if (!number) return "";
   const text = `Halo Garasi RJB! Saya mau konsultasi / booking: ${topic}`;
   return `https://wa.me/${number}?text=${encodeURIComponent(text)}`;
-}
-
-export function navItemHref(item: LandingItem): string {
-  const raw = (item.icon ?? "").trim();
-  return raw || "#layanan";
-}
-
-export function navLinkClass(isActive: boolean): string {
-  return isActive
-    ? "inline-flex min-h-[44px] items-center border-b-2 border-[#C23D0A] px-1 text-[15px] font-semibold text-[#181A1F] transition-colors"
-    : "inline-flex min-h-[44px] items-center border-b-2 border-transparent px-1 text-[15px] font-medium text-[#4B4E57] transition-colors hover:text-[#181A1F]";
 }
 
 export function brandLogoClasses(dark: boolean) {
@@ -147,30 +136,20 @@ export function glyphFlagsFromBlock(block?: LandingBlock) {
   return glyphFlagsFromKey(block?.icon);
 }
 
-export function readNavbarMeta(block: LandingBlock, locale: Locale = "id") {
+export function readNavbarMeta(block: LandingBlock) {
   const ex = block.extra;
   const phone = strVal(ex, "whatsapp_number");
   const topic = strVal(ex, "cta_prefill", "Konsultasi Servis & Modifikasi");
   return {
-    homeHref: strVal(ex, "home_href", "#top"),
-    activeHref: strVal(ex, "active_href", "#top"),
-    logoAlt: strVal(ex, "logo_alt", "Logo Garasi RJB"),
+    contactLabel: strVal(ex, "cta_label", "Kontak"),
     whatsappHref: buildServiceWhatsAppUrl(phone, topic),
-    openAria: tr(strVal(ex, "menu_open_aria", "Buka menu navigasi"), locale),
-    closeAria: tr(strVal(ex, "menu_close_aria", "Tutup menu navigasi"), locale),
-    navAria: locale === "en" ? "Primary navigation" : "Navigasi utama",
-    drawerId: "mobile-nav-drawer",
   };
 }
 
 export function readHeroMeta(block: LandingBlock) {
   const ex = block.extra;
-  const phone = strVal(ex, "whatsapp_number");
-  const topic = strVal(ex, "cta_prefill", "Konsultasi Performa & Modifikasi Motor");
   return {
     sectionId: strVal(ex, "section_id", "top"),
-    whatsappHref: buildServiceWhatsAppUrl(phone, topic),
-    secondaryHref: strVal(ex, "secondary_cta_href", "#project"),
     imageAlt: strVal(ex, "image_alt", "Garasi RJB Motorcycle Performance Workshop"),
   };
 }
@@ -222,7 +201,6 @@ export function readAboutMeta(block: LandingBlock) {
   const ex = block.extra;
   return {
     sectionId: strVal(ex, "section_id", "tentang"),
-    imageAlt: strVal(ex, "image_alt", "Teknisi Garasi RJB melakukan dyno tuning"),
   };
 }
 
@@ -253,15 +231,6 @@ export function readOrderCtaMeta(block: LandingBlock) {
   return {
     sectionId: strVal(ex, "section_id", "kontak"),
     whatsappHref: buildServiceWhatsAppUrl(phone, topic),
-    imageAlt: strVal(ex, "image_alt", "Lintasan aspal sirkuit balap"),
-  };
-}
-
-export function readFooterMeta(block: LandingBlock) {
-  const ex = block.extra;
-  return {
-    homeHref: strVal(ex, "home_href", "#top"),
-    logoAlt: strVal(ex, "logo_alt", "Logo Garasi RJB"),
   };
 }
 
