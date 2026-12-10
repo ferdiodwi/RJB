@@ -4,20 +4,20 @@ const workshopServices = [
   {
     order: 0,
     title: "Tune Up Performance",
-    description: "Cek kondisi mesin dan sesuaikan setelannya saat tarikan mulai berat, langsam tidak stabil, atau respons gas berubah.",
-    image_url: "assets/images/hero-aerox.jpg",
+    description: "Pemeriksaan dan penyetelan mesin saat tarikan terasa berat, langsam tidak stabil, atau respons gas berubah.",
+    image_url: "assets/images/workshop/pemeriksaan-mesin.webp",
   },
   {
     order: 1,
     title: "Bore Up Engine",
-    description: "Bahas perubahan kapasitas mesin, pilihan piston dan silinder, serta penyesuaiannya untuk pemakaian harian atau balap.",
-    image_url: "assets/images/forge/rjb-meja-rakit.webp",
+    description: "Kami ukur dan cek kondisi mesin sebelum menentukan ukuran piston, pengerjaan silinder, dan penyesuaian untuk harian atau balap.",
+    image_url: "assets/images/workshop/pengukuran-mesin.webp",
   },
   {
     order: 2,
     title: "Electrical Kabelsetan",
-    description: "Telusuri gangguan pengapian, starter, dan pengisian. Periksa serta rapikan jalur kabel sesuai kebutuhan motor.",
-    image_url: "assets/images/project-vario.jpg",
+    description: "Pemeriksaan soket dan jalur kabel untuk menelusuri gangguan pengapian, starter, atau pengisian, termasuk untuk rangka yang sedang dirakit.",
+    image_url: "assets/images/workshop/rangka-trail.webp",
   },
   {
     order: 3,
@@ -34,8 +34,8 @@ const workshopServices = [
   {
     order: 5,
     title: "Full Racing Build",
-    description: "Rencanakan mesin, transmisi, rangka, dan kelistrikan sebagai satu paket sesuai kelas dan target penggunaan di lintasan.",
-    image_url: "assets/images/cta-track.jpg",
+    description: "Rencanakan mesin, kopling, transmisi, rangka, dan kelistrikan sebagai satu paket sesuai kelas dan target penggunaan di lintasan.",
+    image_url: "assets/images/workshop/bak-kopling.webp",
   },
 ];
 
@@ -98,8 +98,8 @@ export const site = {
               image_url: "assets/images/project-drag.jpg",
               extra: {
                 image_alt: "Detail rangka dan mesin motor drag di bengkel",
-                detail_image_url: "/assets/images/project-vario.jpg",
-                detail_image_alt: "Motor Vario di area kerja bengkel",
+                detail_image_url: "/assets/images/workshop/rangka-trail.webp",
+                detail_image_alt: "Honda Win 100 dengan rangka terbuka di area kerja bengkel",
                 location_label: workshopLocation,
               },
             },
@@ -113,7 +113,7 @@ export const site = {
             {
               order: 0,
               title: "Proyek Garasi RJB",
-              description: "Contoh pengerjaan motor harian, setup lintasan, dan build drag.",
+              description: "Galeri motor klasik, perakitan Honda Win 100, dan build drag.",
             },
             {
               order: 1,
@@ -125,19 +125,19 @@ export const site = {
             },
             {
               order: 2,
-              title: "Aerox Track Build",
-              subtitle: "Setup Lintasan",
-              description: "Yamaha Aerox dengan ubahan mesin, penyesuaian ECU, dan suspensi untuk penggunaan harian dan lintasan.",
-              image_url: "assets/images/hero-aerox.jpg",
-              extra: { image_alt: "Yamaha Aerox hitam dengan aksen oranye di bengkel" },
+              title: "Honda Klasik Biru",
+              subtitle: "Motor Klasik",
+              description: "Honda lawas dengan tangki biru, pelek jari-jari, dan sepasang spion.",
+              image_url: "assets/images/workshop/honda-klasik-biru.webp",
+              extra: { image_alt: "Honda klasik biru dengan dua spion dan pelek jari-jari" },
             },
             {
               order: 3,
-              title: "Vario Upgrade",
-              subtitle: "Modifikasi Harian",
-              description: "Honda Vario dengan peningkatan kapasitas mesin, perapian kelistrikan, dan penyetelan untuk pemakaian harian.",
-              image_url: "assets/images/project-vario.jpg",
-              extra: { image_alt: "Honda Vario hitam dilihat dari samping di dalam bengkel" },
+              title: "Honda Win 100",
+              subtitle: "Custom Frame",
+              description: "Honda Win 100 dalam tahap perakitan. Roda dan suspensi sudah terpasang, sementara dudukan mesin masih terbuka.",
+              image_url: "assets/images/workshop/rangka-trail.webp",
+              extra: { image_alt: "Honda Win 100 dengan rangka terbuka dan spakbor depan putih" },
             },
           ],
         },

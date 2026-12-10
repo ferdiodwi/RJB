@@ -5,6 +5,7 @@ export const workbench = {
   src: "/assets/images/forge/rjb-meja-rakit.webp",
   width: 739,
   height: 475,
+  alt: "Meja rakit dengan blok silinder, kepala silinder, piston, dan alat kerja",
 };
 
 type Point = [number, number];

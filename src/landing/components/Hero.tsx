@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import { AnimatePresence, domAnimation, LazyMotion, m, MotionConfig, useReducedMotion } from "motion/react";
 import { ArrowRight, ArrowUpRight, MapPin, MessageCircle } from "lucide-react";
 import { buildServiceWhatsAppUrl, isMainBlock, readHeroMeta, type SectionComponentProps } from "../lib/helpers";
@@ -13,6 +13,10 @@ import "./forge/forge.css";
 const ease = [0.22, 1, 0.36, 1] as const;
 const marks = Array.from({ length: 11 }, (_, index) => index * 10);
 const serviceIds = Object.keys(services) as (keyof typeof services)[];
+const workbenchStyle = {
+  "--forge-source-ratio": workbench.width / workbench.height,
+  "--forge-bench": `url("${workbench.src}")`,
+} as CSSProperties;
 
 function ServiceHeadline({ serviceId }: { serviceId: keyof typeof services }) {
   const lines = services[serviceId].headline;
@@ -102,7 +106,7 @@ function Workbench({
           width={workbench.width}
           height={workbench.height}
           fetchPriority="high"
-          alt="Meja rakit dengan blok silinder, kepala silinder, piston, dan alat kerja"
+          alt={workbench.alt}
         />
         <div className="forge-board-dim" aria-hidden="true" />
         <div className="forge-lamp" aria-hidden="true" />
@@ -165,7 +169,7 @@ function ForgeHero({ block }: SectionComponentProps) {
   }, []);
 
   return (
-    <section id={sectionId} className="forge-root" aria-labelledby="forge-heading" data-open={opened}>
+    <section id={sectionId} className="forge-root" aria-labelledby="forge-heading" data-open={opened} style={workbenchStyle}>
       <span ref={cueRef} className="forge-scroll-cue" aria-hidden="true" />
       <header className="forge-nav" data-scrolled={scrolled}>
         <nav className="forge-container forge-nav-inner" aria-label="Navigasi utama">

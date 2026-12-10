@@ -1,6 +1,5 @@
 import { ArrowUp } from "lucide-react";
 import { bind } from "../lib/bind";
-import { FooterContactTools } from "./FooterContactTools";
 import { FooterWordmark } from "./FooterWordmark";
 import {
   buildServiceWhatsAppUrl,
@@ -17,7 +16,6 @@ export function Footer({ section, block }: SectionComponentProps) {
   const secondLine = bind(block, "extra.wordmark_second");
   const sectionId = bind(block, "extra.section_id") || "footer";
   const whatsappHref = buildServiceWhatsAppUrl(bind(block, "extra.whatsapp_number"), "Servis atau modifikasi motor");
-  const phone = whatsappHref ? "+" + new URL(whatsappHref).pathname.slice(1) : "";
   const groups = childBlocks(section);
 
   return (
@@ -60,7 +58,6 @@ export function Footer({ section, block }: SectionComponentProps) {
                       );
                     })}
                   </ul>
-                  {phone && items.some((item) => item.icon === "whatsapp") && <FooterContactTools phone={phone} />}
                 </Group>
               );
             })}

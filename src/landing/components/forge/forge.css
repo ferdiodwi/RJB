@@ -7,8 +7,7 @@
   --forge-line: #ffffff1f;
   --forge-ease: cubic-bezier(.22, 1, .36, 1);
   --forge-nav-height: 76px;
-  --forge-photo-ratio: calc(739 / 475);
-  --forge-bench: url("/assets/images/forge/rjb-meja-rakit.webp");
+  --forge-photo-ratio: var(--forge-source-ratio);
   position: relative;
   background: var(--forge-page);
   color: var(--forge-ink);

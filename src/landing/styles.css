@@ -253,9 +253,6 @@
   color: #efe9dd;
   text-decoration: underline wavy var(--footer-link-accent);
 }
-.footer-tools { color: #c9c4bc; font-size: 13px; }
-.footer-tools button { user-select: text; }
-.footer-copy-status { color: #aaa49b; font-size: 12px; }
 .footer-bottom {
   display: grid;
   align-items: center;
