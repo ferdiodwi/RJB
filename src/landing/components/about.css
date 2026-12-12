@@ -61,6 +61,7 @@
 .rjb-about-image img { object-fit: cover; }
 .rjb-about-image-detail { aspect-ratio: 4 / 3; }
 .rjb-about-image-detail img { object-position: 48% center; }
+.rjb-about-grid:not(:has(.rjb-about-image-workshop)) .rjb-about-image-detail img { object-position: center 90%; }
 .rjb-about-image-workshop { aspect-ratio: 3 / 2; }
 
 @media (min-width: 540px) {
@@ -68,6 +69,13 @@
   .rjb-about-intro { grid-column: 1 / -1; }
   .rjb-about-image-detail { aspect-ratio: 1; }
   .rjb-about-image-workshop { height: 100%; }
+}
+
+@media (540px <= width < 800px) {
+  .rjb-about-grid:not(:has(.rjb-about-image-workshop)) .rjb-about-image-detail {
+    grid-column: 1 / -1;
+    aspect-ratio: 4 / 3;
+  }
 }
 
 @media (min-width: 800px) {
@@ -79,6 +87,8 @@
   .rjb-about-intro { grid-column: 2; grid-row: 1; }
   .rjb-about-image-detail { grid-column: 1; grid-row: 1 / 3; }
   .rjb-about-image-workshop { grid-column: 2; grid-row: 2; height: auto; }
+  .rjb-about-grid:not(:has(.rjb-about-image-workshop)) .rjb-about-image-detail { grid-row: 1; }
+  .rjb-about-grid:not(:has(.rjb-about-image-workshop)) .rjb-about-intro { align-self: center; }
 }
 
 @media (min-width: 1050px) {

@@ -1,4 +1,10 @@
+@import "./fonts.css";
+
 .rjb-landing {
+  --font-display: "RJB Barlow Condensed";
+  --font-forge: "RJB Archivo";
+  --font-forge-mono: "RJB Geist Mono";
+  --font-sans: "RJB Plus Jakarta Sans";
   position: relative;
   --ink: #101110;
   --surface: #1a1b19;

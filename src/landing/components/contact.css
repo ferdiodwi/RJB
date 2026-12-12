@@ -80,7 +80,7 @@
   font-weight: 650;
 }
 
-.rjb-contact-card label span { color: var(--contact-muted); font-size: 12px; font-weight: 400; }
+.rjb-contact-card .rjb-contact-optional { color: var(--contact-muted); font-size: 12px; font-weight: 400; margin-inline-start: .3em; }
 
 .rjb-contact-card :is(input, select, textarea) {
   display: block;

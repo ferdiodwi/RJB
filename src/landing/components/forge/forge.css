@@ -470,3 +470,33 @@
   .forge-part[data-active] .forge-part-shadow, .forge-primary:hover svg { transform: none; }
   .forge-sweep { display: none; }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .forge-heading-lines .forge-letter {
+    animation: forge-letter-in .43s var(--forge-ease) var(--forge-letter-delay) both;
+  }
+
+  .forge-sweep {
+    animation: forge-bench-sweep .68s var(--forge-ease) both;
+  }
+
+  .forge-strike i {
+    animation: forge-spark var(--spark-duration) ease-out var(--spark-delay) both;
+  }
+}
+
+@keyframes forge-letter-in {
+  from { opacity: 0; transform: translateY(112%); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes forge-bench-sweep {
+  from { opacity: .5; transform: translateX(-100%); }
+  to { opacity: 0; transform: translateX(220%); }
+}
+
+@keyframes forge-spark {
+  0% { opacity: 0; transform: translate(0, 0); }
+  18% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--spark-x), var(--spark-y)); }
+}

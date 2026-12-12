@@ -51,6 +51,8 @@ export function usePageMotion(rootRef: RefObject<HTMLElement | null>) {
       };
     });
 
+    ScrollTrigger.refresh();
+
     return () => media.revert();
   }, [rootRef]);
 }

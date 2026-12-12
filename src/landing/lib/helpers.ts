@@ -1,4 +1,5 @@
 import type { SVGProps } from "react";
+import { footerItemHref } from "./attributes";
 import { site } from "../content/site";
 export type { Locale } from "./i18n";
 
@@ -9,7 +10,7 @@ export type LandingItem = {
   icon?: string;
   image_url?: string;
   order?: number;
-  extra?: Record<string, unknown> | null;
+  extra?: Record<string, string | undefined> | null;
 };
 
 export type LandingBlock = {
@@ -20,7 +21,7 @@ export type LandingBlock = {
   image_url?: string | null;
   icon?: string;
   order?: number;
-  extra?: Record<string, unknown> | null;
+  extra?: Record<string, string | undefined> | null;
   items?: LandingItem[];
 };
 
@@ -90,7 +91,7 @@ export function sanitizePhone(phone: string): string {
 export function buildServiceWhatsAppUrl(phone: string, topic: string): string {
   const number = sanitizePhone(phone || process.env.NEXT_PUBLIC_WORKSHOP_WHATSAPP || site.whatsapp_number);
   if (!number) return "";
-  const text = `Halo Garasi RJB! Saya mau konsultasi / booking: ${topic}`;
+  const text = `Halo ${site.name}! Saya mau konsultasi / booking: ${topic}`;
   return `https://wa.me/${number}?text=${encodeURIComponent(text)}`;
 }
 
@@ -305,4 +306,8 @@ export function svgRoundStrokeProps(): SVGProps<SVGSVGElement> {
 
 export function stopClickPropagation(event: { stopPropagation: () => void }) {
   event.stopPropagation();
+}
+
+export function readFooterHref(item: LandingItem, whatsappHref: string) {
+  return footerItemHref(item.icon, strVal(item.extra, "href"), whatsappHref);
 }
